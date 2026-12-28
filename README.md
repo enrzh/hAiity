@@ -1,14 +1,27 @@
-<p align="center"><img src="screenshots/icon.png" width="100" alt="hAiity app icon"></p>
+<p align="center">
+  <img src="https://enrzh.github.io/hAiity/screenshots/icon.png" width="96" alt="hAiity icon">
+</p>
 
-<h1 align="center">hAiity</h1>
-<p align="center"><strong>Small habits. A bigger picture.</strong><br>A native iPhone habit tracker where every habit is a contribution graph.</p>
-<p align="center"><a href="https://enrzh.github.io/hAiity/">Explore the app</a> · <a href="https://enrzh.github.io/hAiity/en/privacy.html">Privacy</a></p>
+# hAiity
+
+hAiity is an iPhone habit tracker that fills a square on a yearly chart each time you check in.
+
+[Website](https://enrzh.github.io/hAiity/) · [Website in German](https://enrzh.github.io/hAiity/de/) · [aiity.de](https://aiity.de/)
 
 <p align="center">
-  <img src="screenshots/habits.png" width="245" alt="Archived Habits screen with example habits in light appearance">
-  <img src="screenshots/statistics.png" width="245" alt="Archived Statistics screen with example progress">
-  <img src="screenshots/habits-dark-new.png" width="245" alt="Archived Habits screen in dark appearance">
+  <img src="https://enrzh.github.io/hAiity/screenshots/habits.png" width="31%" alt="Habits and their daily check-ins in light mode">
+  <img src="https://enrzh.github.io/hAiity/screenshots/statistics.png" width="31%" alt="Statistics showing progress on example habits">
+  <img src="https://enrzh.github.io/hAiity/screenshots/habits-dark-new.png" width="31%" alt="Habit charts in dark mode">
 </p>
+
+## Availability
+
+> **Development has stopped.** The app is unavailable on the App Store.
+> This repository contains only the website, screenshots and privacy policies.
+> The app is not open source.
+
+The screenshots show build 276 with sample habits. They were captured on
+October 7, 2026, in a dedicated simulator.
 
 ## Check in. Paint a square.
 
@@ -49,26 +62,14 @@ export. Archived habits do not count toward the limit.
 hAiity Pro unlocks unlimited habits, custom colors, the calendar mirror and full
 statistics. It is designed as a **one-time purchase**, with no subscription.
 
-
-## Availability
-
-**Discontinued for now.** Development and updates have stopped. The app is unavailable on the App Store.
-
-These screenshots were freshly captured on **October 7, 2026**, from build 276,
-using synthetic habits on a dedicated simulator. They show an archived build.
-
 ## About this repository
-
-This is the public website, screenshots and privacy policies. The app
-implementation lives in a separate private repository; this is not an
-open-source distribution of the application.
 
 This archive contains plain HTML and CSS. No framework,
 build step, tracking scripts or external fonts. Preview locally with
-`python3 -m http.server 8080` and open it using ego-browser.
+`python3 -m http.server 8080`.
 
 Keep requirements, availability and free/Pro boundaries aligned with the app.
 Preserve the privacy-policy URLs. See [screenshot provenance and capture
 instructions](screenshots/README.md) before updating the images.
 
-Part of [aiity](https://aiity.de) · [sAiity for Mac](https://enrzh.github.io/sAiity/)
+Part of [aiity](https://aiity.de) · [Syllivra for Mac](https://enrzh.github.io/sAiity/)
