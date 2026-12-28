@@ -19,27 +19,61 @@
   <link rel="icon" href="../screenshots/icon.png">
   <link rel="stylesheet" href="../site.css">
 </head>
-<body>
-<header class="shell header">
-  <a class="brand" href="./"><img src="../screenshots/icon.png" width="40" height="40" alt="">hAiity</a><a href="https://github.com/enrzh/hAiity">Website-Quelltext</a>
+<body class="hAiity">
+<header><div class="shell header">
+  <a class="brand" href="./"><img src="../screenshots/icon.png" width="36" height="36" alt="">hAiity</a>
+  <nav><a href="#features">Funktionen</a> <a href="#preview">Bilder</a> <a href="#privacy">Datenschutz</a></nav>
   <a href="../" lang="en" hreflang="en">English</a>
-</header>
+  <a class="button primary" href="https://github.com/enrzh/hAiity">Website-Quelltext</a>
+</div></header>
 <main id="main">
   <aside class="shell archive"><strong>Vorerst eingestellt</strong>
-    Die Entwicklung ruht. Es gibt keine Updates. Die App ist nicht im App Store verfügbar.
-    Der Quelltext der Website bleibt einsehbar.
-  </aside>
-  <section class="shell hero">
-    <div class="hero-copy"><h1>Kleine Gewohnheiten.<br><span>Ein Jahr im Blick.</span></h1>
-    <p class="intro">Mit hAiity konnte man auf dem iPhone Gewohnheiten festhalten. Jeder Eintrag füllte ein Kästchen in der Jahresübersicht.</p><p>Man konnte einen Spaziergang abhaken, Gläser Wasser zählen oder eine Liste abarbeiten. Geplante Pausen unterbrachen die Serie nicht. Fehlende Einträge ließen sich in der Übersicht nachtragen.</p></div>
-    <figure class="phone-pair"><a class="phone" href="../screenshots/habits.png"><img src="../screenshots/habits.png" width="1206" height="2622" alt="Gewohnheiten"></a><a class="phone" href="../screenshots/habits-dark-new.png"><img src="../screenshots/habits-dark-new.png" width="1206" height="2622" alt="Dunkle Ansicht"></a><figcaption>Beispiele in heller und dunkler Ansicht</figcaption></figure>
-  </section>
-  <section class="shell hero">
-    <div><h2>Auf dem iPhone und in der eigenen iCloud</h2><p>Die Daten lagen auf dem iPhone und ließen sich über die eigene iCloud synchronisieren. Einträge waren auch offline möglich.</p>
-    <a href="../privacy.html">Datenschutzerklärung für hAiity</a></div>
-    <figure class="phone-pair"><a class="phone" href="../screenshots/statistics.png"><img src="../screenshots/statistics.png" width="1206" height="2622" alt="Wochenstatistik"></a><a class="phone" href="../screenshots/more.png"><img src="../screenshots/more.png" width="1206" height="2622" alt="Einstellungen"></a><figcaption>Wochenstatistik und Einstellungen</figcaption></figure>
-  </section>
+    Keine Updates. Nicht im App Store erhältlich.</aside><section class="shell hero" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <p class="eyebrow">Ein Kästchen pro Tag</p>
+    <h1 id="hero-title">Kleine Gewohnheiten.<br><span>Ein Jahr im Blick.</span></h1>
+    <p class="intro">Ein paar Seiten lesen, Wasser trinken, spazieren gehen. Mit jedem Eintrag füllte sich ein Kästchen in der Jahresübersicht.</p>
+    <div class="actions"><a class="button primary" href="#preview">Ansichten entdecken ↓</a></div>
+    <p class="fine">Native iPhone-App · ab iOS 18</p>
+    <p class="hero-note">Die App kam ohne Konto und Tracking aus.</p>
+  </div>
+  <figure class="phone-pair">
+    <a href="../screenshots/habits.png" class="phone primary-phone"><img src="../screenshots/habits.png" width="1206" height="2622" alt="Tagesfortschritt und Jahresübersichten für Lesen, Wasser und Spaziergänge" fetchpriority="high"></a>
+    <a href="../screenshots/habits-dark-new.png" class="phone secondary-phone"><img src="../screenshots/habits-dark-new.png" width="1206" height="2622" alt="Dieselben drei Gewohnheiten in der dunklen Ansicht"></a>
+    <figcaption>Beispiele in der hellen und dunklen Ansicht.</figcaption>
+  </figure>
+</section>
+<div class="promise"><div class="shell promise-inner"><p><strong>Ein Häkchen, ein Kästchen.</strong> Mit der Zeit wurde ein Muster sichtbar.</p><a href="#features">Was ließ sich festhalten? ↓</a></div></div>
+<section class="shell section" id="features" aria-labelledby="features-title">
+  <div class="section-heading"><p class="eyebrow">Im Alltag</p><h2 id="features-title">Jede Gewohnheit hatte ihren eigenen Rhythmus.</h2></div>
+  <div class="features">
+    <article><span class="feature-symbol" aria-hidden="true">▦</span><h3>Ein Jahr pro Gewohnheit</h3><p>Man konnte einen Spaziergang abhaken, Gläser Wasser zählen, eine Liste abarbeiten oder festhalten, worauf man verzichtet hatte.</p></article>
+    <article><span class="feature-symbol" aria-hidden="true">↻</span><h3>Platz für Pausen</h3><p>Zur Wahl standen Wochentage, feste Abstände oder ein Tag im Monat. Freie Tage unterbrachen die Serie nicht. Vergessene Einträge ließen sich nachtragen.</p></article>
+    <article><span class="feature-symbol" aria-hidden="true">✓</span><h3>Erinnerungen</h3><p>Man konnte selbst festlegen, wann die App an etwas erinnerte. Einträge waren auch per Widget, über Siri oder im Kontrollzentrum möglich.</p></article>
+    <article><span class="feature-symbol" aria-hidden="true">◐</span><h3>Auf dem iPhone</h3><p>Neben dem hellen und dunklen Modus gab es Farbpaletten und App-Symbole zur Auswahl. Die App unterstützte Dynamic Type, VoiceOver und „Bewegung reduzieren“.</p></article>
+  </div>
+</section>
+<section class="preview-band section" id="preview" aria-labelledby="preview-title"><div class="shell">
+  <div class="section-heading"><p class="eyebrow">In der App</p><h2 id="preview-title">Heute und im Rückblick</h2><p>Die Bilder zeigen eine archivierte Version von hAiity.</p></div>
+  <div class="gallery">
+    <figure><a class="phone" href="../screenshots/habits.png"><img src="../screenshots/habits.png" width="1206" height="2622" alt="Tagesfortschritt über den einzelnen Jahresübersichten" loading="lazy"></a><figcaption><strong>Heute.</strong> Neben den fälligen Aufgaben stand der bisherige Verlauf. <a href="../screenshots/habits.png">Tagesansicht vergrößern ↗</a></figcaption></figure>
+    <figure><a class="phone" href="../screenshots/statistics.png"><img src="../screenshots/statistics.png" width="1206" height="2622" alt="Statistik mit der Aktivität im Wochenverlauf" loading="lazy"></a><figcaption><strong>Die Woche.</strong> In hAiity Pro zeigte die Statistik den Fortschritt im Wochenverlauf. <a href="../screenshots/statistics.png">Statistik vergrößern ↗</a></figcaption></figure>
+    <figure><a class="phone" href="../screenshots/more.png"><img src="../screenshots/more.png" width="1206" height="2622" alt="Menü für Darstellung, Verhalten, Mitteilungen und Datenschutz" loading="lazy"></a><figcaption><strong>Einstellungen.</strong> Aussehen und Verhalten ließen sich getrennt anpassen. <a href="../screenshots/more.png">Einstellungen vergrößern ↗</a></figcaption></figure>
+  </div>
+</div></section>
+<section class="shell section privacy-layout" id="privacy" aria-labelledby="privacy-title">
+  <div><p class="eyebrow">Persönliche Daten</p><h2 id="privacy-title">Auf dem iPhone und in der eigenen iCloud</h2></div>
+  <div><p>hAiity speicherte Gewohnheiten auf dem Gerät. Wer bei iCloud angemeldet war, konnte die Einträge über die eigene private CloudKit-Datenbank synchronisieren. Neue Einträge waren auch offline möglich.</p>
+    <p>Es gab kein hAiity-Konto, keine Nutzungsanalyse, keine Werbung und keinen eigenen Server für den Abgleich. Daten ließen sich als JSON exportieren. Beim Import führte die App sie mit vorhandenen Einträgen zusammen.</p>
+    <p>Auf Wunsch konnte man Apple Erinnerungen einbinden oder sich GitHub-Beiträge anzeigen lassen. Der Zugriff auf die Beiträge war auf das Lesen beschränkt.</p>
+    <p><a class="text-link" href="../privacy.html">Datenschutzerklärung ↗</a><br><a class="text-link" href="../en/privacy.html" lang="en">English privacy policy ↗</a></p>
+  </div>
+</section>
+
+<p class="shell source"><a class="button primary" href="https://github.com/enrzh/hAiity">Website-Quelltext</a></p>
 </main>
+<nav class="shell more"><strong>Mehr von aiity</strong>
+    <a href="https://enrzh.github.io/Day/">Day</a> <a href="https://enrzh.github.io/sAiity/">Syllivra</a> <a href="https://enrzh.github.io/pass-y/">Pass-Y</a> <a href="https://enrzh.github.io/cookie-sync/">Cookie Sync</a> <a href="https://enrzh.github.io/leanium/de/">Leanium</a> <a href="https://enrzh.github.io/aiity/de/">aiity (Chat)</a> <a href="https://enrzh.github.io/mAiity/de/">mAiity</a></nav>
 <footer class="shell footer">
   <a href="https://aiity.de">aiity.de</a>
   <a href="https://aiity.de/impressum">Impressum</a>
