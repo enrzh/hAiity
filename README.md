@@ -2,12 +2,12 @@
 
 <h1 align="center">hAiity</h1>
 <p align="center"><strong>Small habits. A bigger picture.</strong><br>A native iPhone habit tracker where every habit is a contribution graph.</p>
-<p align="center"><a href="https://enrzh.github.io/hAiity/">Explore the app</a> · <a href="https://enrzh.github.io/hAiity/en/privacy.html">Privacy</a> · <a href="mailto:getaiityapp+hAiity@gmail.com?subject=hAiity%20beta">Ask about the beta</a></p>
+<p align="center"><a href="https://enrzh.github.io/hAiity/">Explore the app</a> · <a href="https://enrzh.github.io/hAiity/en/privacy.html">Privacy</a></p>
 
 <p align="center">
-  <img src="screenshots/habits.png" width="245" alt="Current Habits screen with example habits in light appearance">
-  <img src="screenshots/statistics.png" width="245" alt="Current Statistics screen with example progress">
-  <img src="screenshots/habits-dark-new.png" width="245" alt="Current Habits screen in dark appearance">
+  <img src="screenshots/habits.png" width="245" alt="Archived Habits screen with example habits in light appearance">
+  <img src="screenshots/statistics.png" width="245" alt="Archived Statistics screen with example progress">
+  <img src="screenshots/habits-dark-new.png" width="245" alt="Archived Habits screen in dark appearance">
 </p>
 
 ## Check in. Paint a square.
@@ -48,17 +48,14 @@ export. Archived habits do not count toward the limit.
 
 hAiity Pro unlocks unlimited habits, custom colors, the calendar mirror and full
 statistics. It is designed as a **one-time purchase**, with no subscription.
-Purchase availability and regional pricing are shown in the app.
+
 
 ## Availability
 
-In development, tested through TestFlight. **iPhone, iOS 18 or later.**
-This repository does not currently offer a public invitation or App Store
-download link. [Ask about beta availability](mailto:getaiityapp+hAiity@gmail.com?subject=hAiity%20beta).
+**Discontinued for now.** Development and updates have stopped. The app is unavailable on the App Store.
 
 These screenshots were freshly captured on **October 7, 2026**, from build 276,
-using synthetic habits on a dedicated simulator. They show the current beta;
-they do not imply App Store availability.
+using synthetic habits on a dedicated simulator. They show an archived build.
 
 ## About this repository
 
@@ -66,7 +63,7 @@ This is the public website, screenshots and privacy policies. The app
 implementation lives in a separate private repository; this is not an
 open-source distribution of the application.
 
-GitHub Pages serves plain HTML and CSS from the root of `main`. No framework,
+This archive contains plain HTML and CSS. No framework,
 build step, tracking scripts or external fonts. Preview locally with
 `python3 -m http.server 8080` and open it using ego-browser.
 

@@ -76,3 +76,7 @@ details p { padding: 0 4px 12px; margin: 0; }
 @media (max-width: 680px) { .shell { width: calc(100% - 36px); } .brand span { display: none; } .header { gap: 12px; padding-block: 14px; } nav { gap: 12px; } nav a { font-size: .8rem; } .hero { grid-template-columns: 1fr; padding-block: 38px 42px; gap: 30px; } .hero-copy { padding-bottom: 0; } .phone-pair { max-width: 400px; } .section { padding-block: 56px; } .features, .gallery, .privacy-layout, .plan-grid { grid-template-columns: 1fr; gap: 28px; } .features { gap: 24px; } .feature-symbol { margin-bottom: 5px; } .features h3 { margin-bottom: 10px; } .gallery { gap: 40px; } .gallery figure { max-width: 380px; margin-inline: auto; } .gallery .phone { max-width: 260px; } .promise-inner, .footer { flex-direction: column; align-items: flex-start; gap: 12px; } .closing { padding-inline: 20px; } .plans { padding-bottom: 0; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .button { transition: none; transform: none; } }
 @media (prefers-contrast: more) { :root { --muted: var(--ink); --line: var(--ink); } }
+.archive{background:var(--surface);padding:1rem;border-radius:12px;color:var(--muted)}
+.archive strong{display:block;color:var(--ink)}
+@font-face{font-family:Geologica;font-weight:300 800;font-display:swap;src:url(geologica-latin.woff2) format("woff2")}
+body{font-family:Geologica,system-ui,sans-serif}
