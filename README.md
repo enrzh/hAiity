@@ -68,6 +68,9 @@ This archive contains plain HTML and CSS. No framework,
 build step, tracking scripts or external fonts. Preview locally with
 `python3 -m http.server 8080`.
 
+Run `./scripts/verify.sh` before committing; the project rules are in
+[LEITPLANKEN.md](LEITPLANKEN.md) (German).
+
 Keep requirements, availability and free/Pro boundaries aligned with the app.
 Preserve the privacy-policy URLs. See [screenshot provenance and capture
 instructions](screenshots/README.md) before updating the images.

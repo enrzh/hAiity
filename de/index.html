@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5f8f5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111c16" media="(prefers-color-scheme: dark)">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'">
   <title>hAiity | Vorerst eingestellt</title>
   <meta name="description" content="Vorerst eingestellt. Mit hAiity konnte man auf dem iPhone Gewohnheiten festhalten. Jeder Eintrag füllte ein Kästchen in der Jahresübersicht.">
@@ -12,18 +14,26 @@
   <link rel="alternate" hreflang="de" href="https://enrzh.github.io/hAiity/de/">
   <link rel="alternate" hreflang="x-default" href="https://enrzh.github.io/hAiity/">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="hAiity">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:locale:alternate" content="en_US">
   <meta property="og:title" content="hAiity | Vorerst eingestellt">
   <meta property="og:description" content="Vorerst eingestellt. Mit hAiity konnte man auf dem iPhone Gewohnheiten festhalten. Jeder Eintrag füllte ein Kästchen in der Jahresübersicht.">
   <meta property="og:url" content="https://enrzh.github.io/hAiity/de/">
   <meta property="og:image" content="https://enrzh.github.io/hAiity/screenshots/habits.png">
+  <meta property="og:image:width" content="1206">
+  <meta property="og:image:height" content="2622">
+  <meta property="og:image:alt" content="hAiity mit Beispielgewohnheiten und ihren Jahresübersichten">
+  <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/png" href="../apple-touch-icon.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
   <link rel="stylesheet" href="../site.css">
 </head>
 <body class="hAiity">
+<a class="skip" href="#main">Zum Inhalt springen</a>
 <header><div class="shell header">
   <a class="brand" href="./"><img src="../apple-touch-icon.png" width="36" height="36" alt="">hAiity</a>
-  <nav><a href="#features">Funktionen</a> <a href="#preview">Bilder</a> <a href="#privacy">Datenschutz</a></nav>
+  <nav aria-label="Hauptnavigation"><a href="#features">Funktionen</a> <a href="#preview">Bilder</a> <a href="#privacy">Datenschutz</a></nav>
   <a href="../" lang="en" hreflang="en">English</a>
   <a class="button primary" href="https://github.com/enrzh/hAiity">Website-Quelltext</a>
 </div></header>
@@ -67,13 +77,13 @@
   <div><p>hAiity speicherte Gewohnheiten auf dem Gerät. Wer bei iCloud angemeldet war, konnte die Einträge über die eigene private CloudKit-Datenbank synchronisieren. Neue Einträge waren auch offline möglich.</p>
     <p>Es gab kein hAiity-Konto, keine Nutzungsanalyse, keine Werbung und keinen eigenen Server für den Abgleich. Daten ließen sich als JSON exportieren. Beim Import führte die App sie mit vorhandenen Einträgen zusammen.</p>
     <p>Auf Wunsch konnte man Apple Erinnerungen einbinden oder sich GitHub-Beiträge anzeigen lassen. Der Zugriff auf die Beiträge war auf das Lesen beschränkt.</p>
-    <p><a class="text-link" href="../privacy.html">Datenschutzerklärung ↗</a><br><a class="text-link" href="../en/privacy.html" lang="en">English privacy policy ↗</a></p>
+    <p><a class="text-link" href="../privacy.html">Datenschutzerklärung ↗</a><br><a class="text-link" href="../en/privacy.html" lang="en" hreflang="en">English privacy policy ↗</a></p>
   </div>
 </section>
 
 <p class="shell source"><a class="button primary" href="https://github.com/enrzh/hAiity">Website-Quelltext</a></p>
 </main>
-<nav class="shell more"><strong>Mehr von aiity</strong>
+<nav class="shell more" aria-label="Mehr von aiity"><strong>Mehr von aiity</strong>
     <a href="https://enrzh.github.io/Day/">Day</a> <a href="https://enrzh.github.io/sAiity/">Syllivra</a> <a href="https://enrzh.github.io/pass-y/">Pass-Y</a> <a href="https://enrzh.github.io/cookie-sync/">Cookie Sync</a> <a href="https://enrzh.github.io/leanium/de/">Leanium</a> <a href="https://enrzh.github.io/aiity/de/">aiity (Chat)</a> <a href="https://enrzh.github.io/mAiity/de/">mAiity</a></nav>
 <footer class="shell footer">
   <a href="https://aiity.de">aiity.de</a>
