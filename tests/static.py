@@ -3,6 +3,7 @@ import html
 import re
 import struct
 import subprocess
+import unicodedata
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
@@ -16,6 +17,10 @@ translations = {"index.html": "de/index.html", "de/index.html": "index.html",
 contact = "support@aiity.de"
 void = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link",
         "meta", "source", "track", "wbr"}
+# Tags that separate words. Links count too: navigation puts them side by side without a space.
+gaps = {"a", "address", "article", "aside", "blockquote", "br", "dd", "div", "dl", "dt", "figcaption",
+        "figure", "footer", "h1", "h2", "h3", "h4", "h5", "h6", "header", "hr", "li", "main",
+        "nav", "ol", "p", "pre", "section", "table", "td", "th", "title", "tr", "ul"}
 errors = []
 
 
@@ -59,22 +64,83 @@ class Page(HTMLParser):
         return [a for t, a in self.tags if t == tag and all(a.get(k) == v for k, v in want.items())]
 
 
-def check_contact(files):
+def without_markup(text):
+    """Drop comments and tags. Tags in gaps leave one, so that separate texts do not join up."""
+    text = re.sub(r"<!--(?:-?>|.*?--!?>)", "", text, flags=re.S)
+    return without_tags(text)
+
+
+def without_tags(text):
+    return re.sub(r"""</?([a-z][a-z0-9-]*)(?:(?:"[^"]*"|'[^']*'|[^<>"'])*|[^<>]*)>""",
+                  lambda tag: "\n" if tag[1].lower() in gaps else "", text, flags=re.I)
+
+
+def plain_signs(text):
+    """Turn lookalikes and spelled-out signs such as [at] and (dot) into @ and a full stop."""
+    text = unicodedata.normalize("NFKC", text)
+    text = re.sub(r"\s*(?:@|[\[(]\s*[aä]t\s*[\])])\s*", "@", text, flags=re.I)
+    return re.sub(r"\s*[\[(]\s*(?:dot|punkt)\s*[\])]\s*", ".", text, flags=re.I)
+
+
+def contact_forms(data):
+    """Every reading of the bytes in which an address could show up."""
+    # Latin-1 maps every byte, so it also covers images and fonts.
+    texts = [data.decode("latin-1"), data.decode("utf-8", "ignore")]
+    for codec in ("utf-16-le", "utf-16-be"):
+        texts += [data.decode(codec, "ignore"), data[1:].decode(codec, "ignore")]
+    for text in dict.fromkeys(texts):
+        for form in {text, html.unescape(text), unquote(text), unquote(html.unescape(text))}:
+            # Attributes and comments can hold a disguised address too, so read those as well.
+            comments = "\n".join(re.findall(r"<!--(.*?)--!?>", form, re.S))
+            yield from {form, plain_signs(form), plain_signs(without_markup(form)),
+                        plain_signs(without_tags(comments))}
+
+
+def contact_errors(data):
     """The only address allowed on our domain is the support address, in any encoding."""
     address = re.compile(r"[\w.+-]+@(?:[\w-]+\.)*aiity\.de", re.I)
     # Built from parts so that this file does not publish what it forbids.
     private = "enrico" + "@"
+    found = set()
+    for form in contact_forms(data):
+        if private in form.lower():
+            found.add("private address")
+        if any(a.lower() != contact for a in address.findall(form)):
+            found.add(f"address other than {contact}")
+    return found
+
+
+def check_contact(files):
     for name in files:
-        data = (root / name).read_bytes()
-        # Latin-1 maps every byte, so it also covers images and fonts.
-        texts = [data.decode("latin-1"), data.decode("utf-8", "ignore")]
-        for codec in ("utf-16-le", "utf-16-be"):
-            texts += [data.decode(codec, "ignore"), data[1:].decode(codec, "ignore")]
-        for text in texts:
-            for form in (text, html.unescape(text), unquote(text), unquote(html.unescape(text))):
-                check(private not in form.lower(), f"{name}: private address")
-                for found in address.findall(form):
-                    check(found.lower() == contact, f"{name}: address other than {contact}")
+        for message in sorted(contact_errors((root / name).read_bytes())):
+            check(False, f"{name}: {message}")
+
+
+def check_contact_rule():
+    """Self-test: disguised addresses are found, the support address is not."""
+    # {u} is filled in here, so that this file does not publish what it forbids.
+    disguises = (
+        "{u}@aiity.de", "{u}&#64;aiity.de", "{u}%40aiity.de",
+        "{u}<!-- a > b -->@<!---->aiity.de", "{u}<span>@</span>aiity.de",
+        "{u}<span class='a'>&#64;</span>aiity<b>.</b>de", "{u}@aiity<wbr>.de",
+        "{u}<span title='a > b'>@</span>aiity.de", "{u}<span\n>@</span\n>aiity.de",
+        "{u}&lt;span&gt;@&lt;/span&gt;aiity.de", "{u}%3Cspan%3E@%3C/span%3Eaiity.de",
+        "{u}[at]aiity.de", "{u} [AT] aiity.de", "{u}(at)aiity.de", "{u} ( at ) aiity.de",
+        "{u}[ät]aiity.de", "{u}(ät)aiity.de", "{u}[a\u0308t]aiity.de", "{u}[&auml;t]aiity.de",
+        "{u}&#91;at&#93;aiity.de", "{u}%5Bat%5Daiity.de", "{u}&nbsp;[at]&nbsp;aiity.de",
+        "{u}[<i>at</i>]aiity<!-- -->[dot]de", "{u}@aiity[dot]de", "{u}@aiity (dot) de",
+        "{u}[at]aiity[punkt]de", "{u}(at)aiity(punkt)de", "{u}\uff20aiity\uff0ede",
+        "<!-- {u} [at] aiity.de -->", "<!-- {u}<span>@</span>aiity[dot]de -->",
+        "<i title='{u} (at) aiity (dot) de'></i>",
+        "<dt>Mail</dt><dd>{u}@aiity.de</dd><dd>Web</dd>",
+        "<a href='/'>Home</a><a href='/'>{u}@aiity.de</a><a href='/'>Web</a>",
+    )
+    for disguise in disguises:
+        for user, want in (("enrico", {"private address", f"address other than {contact}"}),
+                           ("someone", {f"address other than {contact}"}), ("support", set())):
+            got = contact_errors(disguise.replace("{u}", user).encode("utf-8"))
+            check(got == want, f"contact rule: {user} in {ascii(disguise)}: {sorted(got)}")
+    return 3 * len(disguises)
 
 
 def check_head(page):
@@ -149,6 +215,7 @@ files = [f for f in subprocess.run(
     ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
     cwd=root, check=True, stdout=subprocess.PIPE).stdout.decode("utf-8").split("\0") if f]
 check({f for f in files if f.endswith(".html")} == set(pages), "page list does not match the repository")
+contact_cases = check_contact_rule()
 check_contact(files)
 parsed = {name: Page(name) for name in pages}
 for item in parsed.values():
@@ -162,4 +229,4 @@ for ref in re.findall(r"url\(['\"]?([^'\")]+)", css):
     check(ref in files, f"site.css: missing or external {ref}")
 if errors:
     raise SystemExit("\n".join(dict.fromkeys(errors)))
-print(f"{len(files)} files, {len(parsed)} pages, {links} links passed")
+print(f"{len(files)} files, {len(parsed)} pages, {links} links, {contact_cases} contact cases passed")
